@@ -188,5 +188,9 @@ def render_report(result):
         metrics = result["evaluation"]
         lines.extend(["", f"Window macro F1: {metrics['classification_report']['macro avg']['f1-score']:.3f}.",
                       f"Confusion matrix (true rows, predicted columns; empty, walking): {metrics['confusion_matrix']}."])
+    lines.extend(["", "| Feature | Min | Median | Max |", "| --- | ---: | ---: | ---: |"])
+    for feature in result["windows"][0]["features"]:
+        values = [w["features"][feature] for w in result["windows"]]
+        lines.append(f"| {feature} | {min(values):.5g} | {np.median(values):.5g} | {max(values):.5g} |")
     lines.extend(["", "Limitations:", *["- " + item for item in result["limitations"]]])
     return "\n".join(lines) + "\n"
