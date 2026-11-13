@@ -1,6 +1,7 @@
 # Public launch checklist
 
 - [x] Provide a hardware-free synthetic demo, quickstart, and sample output.
+- [x] Verify installation, 14 tests and demo execution from an isolated local clone.
 - [x] Add PR tests, contribution instructions, and bug/feedback templates.
 - [x] Document Codex discovery evidence, supported inputs, and limitations.
 - [ ] Confirm ownership and approve the first-party license. [MIT](https://opensource.org/license/mit) is recommended; none is selected.
