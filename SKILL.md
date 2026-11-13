@@ -1,12 +1,13 @@
 ---
 name: phantom-agent
-description: Analyze local Wi-Fi CSI recordings with PHANTOM-Agent. Extract windowed amplitude or FFT features, run compatible empty-versus-walking models, and evaluate predictions against aligned labels. Use for offline recording analysis, not live hardware setup or unsupported activity classes.
+description: Analyze recorded Wi-Fi CSI (channel state information), extract amplitude and FFT features, and classify empty versus walking with compatible local models. Use for local CSI CSV analysis and evaluation against window labels, not live hardware setup.
 ---
 
-Use the installed `phantom-agent` command. See [README.md](README.md) to install the Python package and [EXAMPLES.md](EXAMPLES.md) for commands. For Codex discovery, install this skill folder as `.agents/skills/phantom-agent` in the consuming workspace; retain the linked documentation. The source checkout also includes a repo-scoped entry.
+Use the installed `phantom-agent` CLI on the agent's PATH. Check the recording's provenance before choosing a format: `amplitude` expects `time_s,a0,...,a106` in the original ESP32-S3 51 LLTF + 56 HT-LTF carrier order; `s3-raw` expects the original HT20 non-STBC export. Do not infer carrier identity from dimensions or invent timestamps.
 
-1. Identify the recording format and carrier layout from its provenance. Check [ARCHITECTURE.md](ARCHITECTURE.md) if either is unclear. Do not infer layout from the number of columns or invent timestamps.
-2. Run feature analysis first unless the user has already supplied a compatible model and preprocessing settings. No model means no classification. Do not map stationary people or furniture movement onto the supported labels.
-3. Use a threshold JSON or a compatible local forest only when its training schema is known. Never pass `--trust-model` for an unknown, downloaded, or unapproved serialized model. If versions or schemas disagree, report the mismatch.
-4. Read JSON stdout; a nonzero exit means the analysis failed. Request a Markdown report with `--report` when useful. Evaluate only when supplied labels match every emitted window start. Report dropped rows, gaps, and model limitations; treat forest probabilities as uncalibrated.
-5. Label demo results synthetic. Do not use them as evidence of field performance or cross-room generalization.
+- Feature-only: `phantom-agent RECORDING.csv --features combined`. Do not predict without a model.
+- Threshold: `phantom-agent RECORDING.csv --model-kind threshold --model THRESHOLD.json`.
+- Forest: `phantom-agent RECORDING.csv --model-kind bundle --model BUNDLE_DIR --trust-model`. Use this flag only for a user-authorized, trusted local Joblib model. Check provenance and use its matching feature schema and dependency versions. Report a mismatch instead of bypassing checks.
+- For evaluation, append `--ground-truth LABELS.csv` (exact emitted `start_s,label` rows). To save both formats, append `--report REPORT.md > RESULT.json`. Use new output filenames.
+
+Check the command exit status and JSON `status` before using results. Verify window starts, predictions and, when labels are supplied, the reported confusion matrix against the labels. Summarize gaps or dropped rows. Labels are empty and walking; forest probabilities are uncalibrated. Label synthetic results clearly and do not infer real-room performance from them.
