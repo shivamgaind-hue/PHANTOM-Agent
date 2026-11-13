@@ -4,4 +4,4 @@ The independently authored PHANTOM modules loading, features, sampling, spectral
 
 Prior research referenced the BUET ESP32-S3 recordings from Tahmid-Mahmud-Fahim (no explicit reuse license), RF_ESP32_Dataset by Mohammed-Baqir (CC BY 4.0), and WiMANS by Huang et al. (ECCV 2024; CC BY-NC-SA 4.0). No measurements, annotations, upstream code, model files or generated research artifacts from these sources are distributed here. Python dependencies retain their own licenses.
 
-The owner has not selected an explicit license for the copied first-party code. Choose and add an open-source license covering that code before a public release. This notice does not grant redistribution rights over datasets or existing weights.
+The first-party code, documentation, and original synthetic fixtures distributed with PHANTOM-Agent are covered by [MIT](LICENSE). This grant does not cover external recordings, annotations, pretrained weights, third-party dependencies, or the separate PHANTOM AIoT repository.

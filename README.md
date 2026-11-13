@@ -70,4 +70,4 @@ python -m unittest discover -s tests -v
 
 The pull-request workflow installs from package metadata and tests Python 3.11 and 3.14. For the audited macOS arm64/Python 3.14 package set, use `python -m pip install -r requirements-lock.txt .`. A saved forest requires matching runtime versions; generate a new synthetic bundle in your environment rather than copying one from another machine.
 
-This is a local release candidate. See the [submission](EXTRA_CREDIT_SUBMISSION.md), [release audit](RELEASE_AUDIT.md), and [provenance notice](NOTICE.md). A code license and public release still require owner approval. See [contributing](CONTRIBUTING.md), [launch checklist](LAUNCH_CHECKLIST.md), and [external tester feedback](TESTER_FEEDBACK.md).
+This is a local release candidate. See the [submission](EXTRA_CREDIT_SUBMISSION.md), [release audit](RELEASE_AUDIT.md), and [provenance notice](NOTICE.md). The first-party project is [MIT-licensed](LICENSE). Public release still requires owner approval. See [contributing](CONTRIBUTING.md), [launch checklist](LAUNCH_CHECKLIST.md), and [external tester feedback](TESTER_FEEDBACK.md).

@@ -39,7 +39,7 @@ The input contract is narrow: the original ESP32-S3 HT20 export or a verified 10
 - [x] Separate source from AIoT hardware, datasets, trained models and generated artifacts.
 - [x] Provide quickstart, skill, reproducible demo, tests, and PR workflow.
 - [x] Audit candidate data permissions, dependency snapshot and model loading.
-- [ ] Confirm copyright ownership and approve a first-party code license. MIT is recommended; no license was selected.
+- [x] Add the owner-authorized MIT license for first-party contents. Confirm the public attribution before publishing.
 - [ ] Review source history and any selected evidence for credentials, private data and redistribution rights before publishing.
 - [ ] Approve creating/publishing the remote, repository visibility, and release tag. Verify hosted PR tests after approval.
 

@@ -1,6 +1,6 @@
 # Proposed public launch announcement — draft only
 
-Publish only after the code license and public repository URL are approved. Replace `[repository URL]` with the approved link.
+Publish only after the public repository URL and announcement are approved. Replace `[repository URL]` with the approved link.
 
 > I built PHANTOM-Agent for COMS4995 Agentic Engineering. It turns compatible recorded Wi-Fi CSI into signal features, empty-versus-walking predictions, and JSON or Markdown reports. You can use it from a terminal or install it as a Codex skill.
 >

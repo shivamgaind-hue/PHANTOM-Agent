@@ -4,7 +4,7 @@
 - [x] Verify installation, 14 tests and demo execution from an isolated local clone.
 - [x] Add PR tests, contribution instructions, and bug/feedback templates.
 - [x] Document Codex discovery evidence, supported inputs, and limitations.
-- [ ] Confirm ownership and approve the first-party license. [MIT](https://opensource.org/license/mit) is recommended; none is selected.
+- [ ] Review source provenance and add the owner-authorized [MIT license](LICENSE) for first-party contents.
 - [ ] Confirm course submission format, deadline, and whether a public link or recorded demo is required.
 - [ ] Record a 60–90-second walkthrough using [DEMO.md](DEMO.md). Review paths, logs and screenshots before sharing.
 - [ ] Invite independent developers when sharing is approved. Record actual results using [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md).

@@ -2,7 +2,7 @@
 
 ## License and release boundary
 
-**Recommendation: MIT for first-party PHANTOM-Agent code**, subject to owner approval and confirmation that the owner can license the copied first-party modules. It is a short permissive license suited to a reusable teaching tool. Consider Apache-2.0 instead if an explicit contributor patent grant matters. Compare the [MIT text](https://opensource.org/license/mit) and [Apache-2.0 text](https://opensource.org/license/apache-2.0). Neither has been selected or added. Keep [NOTICE.md](NOTICE.md), identify the copyright holder, and license documentation and original fixtures explicitly if desired. Do not apply a code license to external data or weights.
+The November 12 release candidate includes the owner-authorized [MIT license](LICENSE) for first-party contents. See [NOTICE.md](NOTICE.md) and [PUBLIC_RELEASE_REVIEW.md](PUBLIC_RELEASE_REVIEW.md) for provenance and exclusions.
 
 ## Real-recording and redistribution review
 
