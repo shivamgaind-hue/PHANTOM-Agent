@@ -1,6 +1,6 @@
 # PHANTOM-Agent v0.2.0 — launch announcement draft
 
-**Status: prepared for publication; not posted.**
+**Status: prepared-for-publication draft; this draft has not itself been posted.** A separate community announcement dated November 13, 2026, is documented in [LAUNCH_EVIDENCE.md](LAUNCH_EVIDENCE.md); the screenshot does not establish that it is this draft or identify its platform/channel or permalink.
 
 I built PHANTOM-Agent for Columbia COMS4995 Agentic Engineering. It analyzes compatible recorded Wi-Fi channel state information (CSI), extracts per-window amplitude or frequency features, and can run a local empty-versus-walking model. Use it as a Python CLI or a Codex skill.
 

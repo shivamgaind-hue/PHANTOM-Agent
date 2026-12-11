@@ -18,4 +18,4 @@ The v0.1.0 history and local security/dependency review are described in [RELEAS
 - Release tag `v0.2.0` points to verified commit `88075a4348b76f944aa1a5dd905b393de21eae3f`.
 - The pull-request-only Actions workflow has no recorded run for this release.
 - The separate PHANTOM AIoT repository is not changed.
-- No external user execution or community announcement is represented as completed. See [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md) and [LAUNCH_EVIDENCE.md](LAUNCH_EVIDENCE.md).
+- Later evidence supplied for the extra-credit audit records an external installation/run as maintainer-reported only (on the maintainer's laptop; version unspecified; no attributable transcript), and a community announcement screenshot with six reactions. The screenshot does not confirm its platform, channel, or permalink. See [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md) and [LAUNCH_EVIDENCE.md](LAUNCH_EVIDENCE.md); archived Codex clean-install logs remain automated evidence.

@@ -16,4 +16,4 @@ This update responds directly to usability feedback from three users:
 
 - The input adapter supports the documented 107-carrier amplitude CSV and original ESP32-S3 HT20 non-STBC export only.
 - Classification is binary (empty/walking), requires a compatible local model, and does not establish real-world accuracy. Forest probabilities are uncalibrated.
-- No independent external execution confirmation or community launch evidence is claimed here.
+- At the time of the v0.2.0 release, no independent external execution or community launch evidence was bundled here. Later maintainer-reported tester information and screenshot-backed community launch evidence are documented in [EXTRA_CREDIT_READINESS.md](EXTRA_CREDIT_READINESS.md) and [LAUNCH_EVIDENCE.md](LAUNCH_EVIDENCE.md); they are not represented as independent transcript verification.
