@@ -1,31 +1,20 @@
-# Final public-release review
+# Public repository and release review
 
-## Rights and scope
+## Historical v0.1.0 publication
 
-Compared the seven reused modules and the spectral tests with the recorded first-party PHANTOM snapshot. The differences match the documented bundle-loader change and test import rename. The repository contains independently authored code, tests, documentation, scripts, synthetic generation and configuration. No third-party dataset, pretrained weight or upstream source is tracked. Dependencies are installed separately under their own terms. On that provenance and the owner's instruction, MIT covers the first-party PHANTOM-Agent contents; it grants no rights over the separate AIoT repository, external data or dependencies. See [NOTICE](NOTICE.md) and the [release audit](RELEASE_AUDIT.md).
+This repository was published publicly with v0.1.0. GitHub currently reports public visibility and a published `v0.1.0` release. The source boundary and initial publication review below describe that release; they are not approval gates for the now-public repository.
 
-## What a push would expose
+## Provenance and scope
 
-The existing history comprises the following commits, followed by the local finalization commit:
+Several signal modules are reused from the PHANTOM AIoT source snapshot identified in [NOTICE.md](NOTICE.md). The standalone agent, CLI integration, tests, synthetic fixtures, package configuration and documentation were developed for this repository. First-party contents are MIT-licensed; the license does not grant rights over external datasets, third-party dependencies or the separate AIoT repository.
 
-| Commit | Contents |
-| --- | --- |
-| `c7231dc` | Initial standalone skill, code, tests and documentation |
-| `6cee122` | Installation instructions and feature summaries |
-| `f220345` | Discoverable skill, demo runner, PR workflow and launch preparation |
-| `5394eeb` | Clean-clone verification |
-| Finalization | MIT, tester instructions, launch drafts and this review |
+No third-party measurements, pretrained weights, or generated research artifacts are shipped. Runtime dependencies are installed separately. Raw recordings, model bundles, reports, environments and native Codex traces are ignored local artifacts.
 
-Every earlier author and committer uses `shivamgaind-hue` and GitHub's noreply address. Public history exposes that handle, the associated numeric account ID, commit messages and timestamps. It also references the AIoT source snapshot hash for attribution; it does not include that repository or its history. No history rewrite was performed.
+The v0.1.0 history and local security/dependency review are described in [RELEASE_AUDIT.md](RELEASE_AUDIT.md). That review's pattern checks are limited and do not guarantee every secret type is absent. The current v0.2.0 changes require a final diff and history review before release.
 
-The intended public tree contains package source, tests, skills, CI and issue templates, scripts, dependency declarations, MIT/NOTICE, and the documentation and launch drafts. The tester archive additionally contains original synthetic CSVs and expected outputs, without Git history. Raw CSI, trained weights, environments, generated reports, tester responses and Codex traces remain local and ignored. The [release audit](RELEASE_AUDIT.md) describes the scope of the credential scan and dependency review; pattern checks are not guarantees.
+## Current v0.2.0 status
 
-## Approve before publication
-
-- [ ] Confirm that the MIT notice may use the GitHub handle as the copyright name, and that the existing author/committer identity and history can be public.
-- [ ] Approve the destination account, repository name, public visibility, exact source commit and the description/topics in [the GitHub draft](GITHUB_RELEASE_DRAFT.md).
-- [ ] Approve sharing the tester archive and any separately reviewed demo video, screenshots or report excerpts. Keep raw traces and responses private.
-- [ ] Approve the release tag, release notes and attachments separately. Run hosted PR checks once a remote is approved.
-- [ ] Confirm the course submission requirements and approve the [LinkedIn draft](LINKEDIN_DRAFT.md) with the final link before posting.
-
-No external testers or field accuracy are claimed. No remote, push, public release or post was created.
+- The source repository is already public; the v0.1.0 tag/release is already published.
+- v0.2.0 changes are prepared locally and require the candidate commit to be pushed after final clean-install checks.
+- The separate PHANTOM AIoT repository is not changed.
+- No external user execution or community announcement is represented as completed. See [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md) and [LAUNCH_EVIDENCE.md](LAUNCH_EVIDENCE.md).

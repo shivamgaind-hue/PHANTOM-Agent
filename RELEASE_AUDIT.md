@@ -1,5 +1,7 @@
 # Release audit — November 11, 2026
 
+> Historical audit for the v0.1.0 candidate. The repository is now public and v0.1.0 is published; see the current v0.2.0 candidate status at the end of this file. Earlier local checks below are historical and do not validate v0.2.0.
+
 ## License and release boundary
 
 The November 12 release candidate includes the owner-authorized [MIT license](LICENSE) for first-party contents. See [NOTICE.md](NOTICE.md) and [PUBLIC_RELEASE_REVIEW.md](PUBLIC_RELEASE_REVIEW.md) for provenance and exclusions.
@@ -35,3 +37,7 @@ Keep the root and repo-scoped SKILL.md copies synchronized; CI checks equality. 
 A fresh local Git clone of release candidate `f220345` in a temporary directory contained no sibling PHANTOM checkout or generated artifacts. On macOS arm64 with Python 3.14.2, a new virtual environment installed the package and pinned dependencies, passed `pip check` and all 14 tests, ran the demo, and ran the installed CLI from outside the checkout. Both synthetic classifiers matched four of four windows. No hardware or Codex login was used for this clone check; native Codex invocation was verified separately in the submission audit. No hosted CI or external tester result is claimed.
 
 The exact candidate index and reachable history were scanned for common credential patterns, personal email strings, absolute home paths and binary payloads. No matches were found. Commit metadata contains the maintainer's GitHub handle and GitHub noreply identity; confirm those are acceptable before publication. This is a scoped scan, not a guarantee that every secret type is absent. A fresh scan of the ten pinned dependencies reported no known vulnerabilities on November 12.
+
+## Current v0.2.0 candidate
+
+GitHub confirms the repository is public and the `v0.1.0` tag/release exists. v0.2.0 source changes are local until the final candidate commit is pushed. Tests, installation, and demo results for v0.1.0 above do not count as v0.2.0 verification. The configured workflow runs on pull requests only; no hosted check for this update has been observed. The independent tester and community launch evidence remain pending.

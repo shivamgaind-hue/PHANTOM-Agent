@@ -1,6 +1,8 @@
-# Independent tester quickstart
+# Independent tester quickstart — PHANTOM-Agent v0.2.0
 
-Unzip the approved tester package, then open a terminal in its `PHANTOM-Agent-0.1.0-rc` directory. Use Python 3.11+ and Git on macOS/Linux. The first install downloads dependencies; inference is local and needs no ESP32, original PHANTOM checkout, or Codex account.
+Thank you for trying the project. The goal is to learn whether someone other than the creator can install and run it without coaching. The Codex portion is optional. Please do not share personal information, credentials, machine paths, raw logs, or recordings without permission.
+
+Use Git, Python 3.11 or later, and Bash or zsh on macOS/Linux. From a clean checkout:
 
 ```sh
 python3 -m venv .venv
@@ -11,34 +13,22 @@ python -m unittest discover -s tests -v
 ./scripts/demo.sh
 ```
 
-The demo prints a fresh artifact directory and generates a threshold and Random Forest in your environment. To run the **included** sample against freshly generated models, run this from the extracted source directory:
+The hardware-free demo generates its own synthetic input and compatible local models. Expect four evaluated windows and a `[[2, 0], [0, 2]]` confusion matrix for both classifiers. This verifies the demo workflow, not real-room accuracy.
+
+For a recording of your own, first verify that it is the documented 107-carrier amplitude CSV or original ESP32-S3 HT20 export. Example feature-only command:
 
 ```sh
-mkdir -p artifacts
-run="$(mktemp -d "$PWD/artifacts/tester.XXXXXX")"
-python -m phantom_agent.demo "$run/generated"
-phantom-agent samples/synthetic_eval.csv --features combined \
-  --report "$run/features.md" > "$run/features.json"
-phantom-agent samples/synthetic_eval.csv --model-kind threshold \
-  --model "$run/generated/threshold.json" --ground-truth samples/ground_truth.csv \
-  --report "$run/threshold.md" > "$run/threshold.json"
-phantom-agent samples/synthetic_eval.csv --model-kind bundle \
-  --model "$run/generated/forest" --trust-model --ground-truth samples/ground_truth.csv \
-  --report "$run/forest.md" > "$run/forest.json"
-cat samples/expected.json
-cat "$run/forest.md"
+phantom-agent /path/to/recording.csv --features combined --report analysis.md > result.json
 ```
 
-Both classifiers should label the windows at 0, 2, 4 and 6 seconds as empty, walking, empty and walking. Expected confusion matrix: `[[2, 0], [0, 2]]`. The feature-only result should contain 22 features per window; it should not contain predictions. This fixture is synthetic, not a field test. Only use `--trust-model` with the model you just generated or another explicitly trusted artifact.
+The Markdown report path must be a new file in a writable existing directory. Stdout is JSON; progress and the short summary appear on stderr. `--quiet` suppresses terminal messages. Do not run a classifier unless you have a compatible model you trust. Read [README.md](README.md) and [ARCHITECTURE.md](ARCHITECTURE.md) first.
 
-Optional: with Codex installed and signed in, run `./scripts/demo.sh --codex` and note whether native discovery, execution and validation complete. See [DEMO.md](DEMO.md) for the explicit-selection fallback. If using a Git checkout rather than the tester archive, run the regular demo; the bundled `samples/` directory exists only in the tester archive.
+Optional native Codex check: with Codex installed and signed in, run `./scripts/demo.sh --codex`. See [DEMO.md](DEMO.md); this requires an authenticated Codex session.
 
 ## Short questionnaire
 
-1. Which OS, Python version and optional Codex version did you use?
-2. Did installation and the CLI demo succeed without help? How long did it take, or where did it stop?
-3. Did the labels and matrix match? If you tried Codex, was discovery automatic, explicit, manual, or unsuccessful?
-4. What one change would make the first run clearer?
-5. May the maintainer share an anonymized summary of your feedback?
+1. Did install and demo complete without help? If not, where did you get stuck?
+2. Which instruction, summary, or error would you improve?
+3. If you opted into Codex, did discovery and execution work?
 
-Send only a sanitized answer via an agreed private channel. Leave out credentials, local paths, real recordings and raw host logs. Nobody is counted as a tester until they actually attempt the workflow.
+The maintainer should record a result only with consent, using an anonymous identifier in [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md). Feedback receipt and independent execution are separate evidence.

@@ -30,25 +30,31 @@ LIMITATIONS = [
 
 
 def read_amplitudes(path):
-    with Path(path).open(newline="") as stream:
+    try:
+        stream = Path(path).open(newline="")
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(f"Input recording not found: {path}. Check the filename and directory, or run ./scripts/demo.sh to generate a sample.") from exc
+    except PermissionError as exc:
+        raise PermissionError(f"Cannot read input recording: {path}. Check file permissions and try again.") from exc
+    with stream:
         reader = csv.reader(stream)
         if next(reader, None) != AMPLITUDE_HEADER:
-            raise ValueError("Expected time_s followed by the exact ordered columns a0 through a106")
+            raise ValueError("Unsupported CSV columns or carrier count. Expected time_s followed by exactly a0 through a106 in documented carrier order; see ARCHITECTURE.md.")
         rows = []
         for line, row in enumerate(reader, 2):
             if len(row) != len(AMPLITUDE_HEADER):
-                raise ValueError(f"Line {line}: incorrect number of values")
+                raise ValueError(f"Line {line}: incorrect carrier/value count; expected 108 values (time_s plus 107 carriers). Verify the recording format.")
             try:
                 values = [float(x) for x in row]
             except ValueError as exc:
-                raise ValueError(f"Line {line}: missing or nonnumeric signal value") from exc
+                raise ValueError(f"Line {line}: missing or nonnumeric timestamp/amplitude. Correct the CSV values and retry.") from exc
             if not all(math.isfinite(x) for x in values) or any(x < 0 for x in values):
-                raise ValueError(f"Line {line}: timestamps and amplitudes must be finite and nonnegative")
+                raise ValueError(f"Line {line}: invalid numeric value; timestamps and amplitudes must be finite and nonnegative.")
             if rows and values[0] <= rows[-1][0]:
-                raise ValueError(f"Line {line}: timestamp is not strictly increasing")
+                raise ValueError(f"Line {line}: invalid timestamp; time_s must increase strictly. Sort or repair the source timestamps.")
             rows.append(values)
     if len(rows) < 2:
-        raise ValueError("At least two samples are required")
+        raise ValueError("Empty or insufficient recording: at least two valid samples are required. Capture more data or check the CSV header and rows.")
     data = np.array(rows)
     return Recording(data[:, 0], data[:, 1:], {"usable_packets": len(rows), "rejected_rows": {}})
 
@@ -124,26 +130,30 @@ def evaluate_windows(windows, path):
 
 
 def analyze(recording, *, input_format="amplitude", spec=FeatureSpec(), task="empty-walking",
-            model=None, model_kind=None, trust_model=False, ground_truth=None):
+            model=None, model_kind=None, trust_model=False, ground_truth=None, progress=None):
     if task != "empty-walking":
         raise ValueError("Unsupported task; only empty-walking is available")
     if spec.layout_id != LAYOUT:
         raise ValueError("Unsupported layout; expected the declared 107-carrier ESP32-S3 layout")
     if (model is None) != (model_kind is None) or model_kind not in (None, "threshold", "bundle", "legacy-rf"):
-        raise ValueError("Supply a model and a supported model kind together")
+        raise ValueError("Invalid model configuration: supply --model and --model-kind together, using threshold, bundle, or legacy-rf.")
     if ground_truth is not None and model is None:
         raise ValueError("Evaluation requires a classification model")
     if model is not None and not Path(model).exists():
-        raise FileNotFoundError("Model path does not exist")
+        raise FileNotFoundError(f"Model path does not exist: {model}. Check the path or generate a compatible model with ./scripts/demo.sh.")
+    if progress:
+        progress("load", "Loading and validating CSI recording...")
     if input_format == "amplitude":
         rec = read_amplitudes(recording)
     elif input_format == "s3-raw":
         rec = load_checked_csv(recording)
     else:
-        raise ValueError("Unsupported input format")
+        raise ValueError(f"Unsupported input format: {input_format}. Choose amplitude or s3-raw with --format.")
+    if progress:
+        progress("features", "Extracting signal features...")
     features = batch_features(rec.time, rec.amplitude, spec)
     if not features:
-        raise ValueError("No complete window; check capture length, sampling settings and gaps")
+        raise ValueError("Insufficient samples for a complete analysis window. Capture longer data or adjust --window, --fs, --hop, or --max-gap.")
     frame = pd.DataFrame([row for _, row in features], columns=spec.names)
     windows = [
         {"start_s": float(t[0]), "end_s": float(t[0] + spec.sampling.window_s),
@@ -152,6 +162,8 @@ def analyze(recording, *, input_format="amplitude", spec=FeatureSpec(), task="em
     ]
     limits = LIMITATIONS.copy()
     if model is not None:
+        if progress:
+            progress("classification", "Running classification...")
         if model_kind == "threshold":
             pred, probs = threshold_predictions(frame, model, spec)
             limits.append("Historical threshold JSON has no schema/provenance binding or probability estimates.")

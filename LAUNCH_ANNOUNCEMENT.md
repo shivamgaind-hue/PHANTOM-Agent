@@ -1,9 +1,15 @@
-# Proposed public launch announcement — draft only
+# PHANTOM-Agent v0.2.0 — launch announcement draft
 
-Publish only after the public repository URL and announcement are approved. Replace `[repository URL]` with the approved link.
+**Status: prepared for publication; not posted.**
 
-> I built PHANTOM-Agent for COMS4995 Agentic Engineering. It turns compatible recorded Wi-Fi CSI into signal features, empty-versus-walking predictions, and JSON or Markdown reports. You can use it from a terminal or install it as a Codex skill.
->
-> The quickstart generates synthetic data and a local model, so you can try the full workflow without radio hardware or a dataset download. The demo shows a fresh agent handling a natural-language request, running inference and checking the report against known labels. It demonstrates the workflow; it does not establish real-room accuracy.
->
-> Try it: [repository URL]. Feedback is especially welcome on installation, supported recording formats, and how the skill handles input or model mismatches. Please share synthetic or explicitly shareable examples only.
+I built PHANTOM-Agent for Columbia COMS4995 Agentic Engineering. It analyzes compatible recorded Wi-Fi channel state information (CSI), extracts per-window amplitude or frequency features, and can run a local empty-versus-walking model. Use it as a Python CLI or a Codex skill.
+
+This v0.2.0 usability update came directly from feedback from three users. It adds natural-language examples for first-time users, a concise analysis summary with sample and prediction counts, saved report locations, actionable input/model errors, and stage-by-stage progress. JSON remains machine-readable on stdout.
+
+The synthetic demo runs without Wi-Fi hardware or downloaded data. It checks that the software pipeline works; it does **not** measure real-room accuracy. Classification requires a compatible local model, and Random Forest probabilities are uncalibrated.
+
+Try it: https://github.com/shivamgaind-hue/PHANTOM-Agent
+
+Feedback is welcome on installation, supported recording formats, and clear error messages. Please share only synthetic data or recordings you have permission to share.
+
+**Platform adaptation:** This text can be shortened for Show HN, Reddit, Discord, or LinkedIn. Follow each community's self-promotion and formatting rules. No post has been made on the user's behalf.

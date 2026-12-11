@@ -1,55 +1,51 @@
-# PHANTOM-Agent — COMS4995 Agentic Engineering extra-credit submission
+# PHANTOM-Agent — COMS4995 Agentic Engineering extra-credit evidence
 
-## Project description
+**Project:** PHANTOM-Agent v0.2.0 — User Feedback & Usability Update
+**Repository:** https://github.com/shivamgaind-hue/PHANTOM-Agent
+**License:** MIT for first-party project code and documentation; see [NOTICE.md](NOTICE.md) for provenance and boundaries.
 
-PHANTOM-Agent is a reusable skill and local Python tool for analyzing recorded Wi-Fi channel state information (CSI). It takes a supported CSI CSV, extracts amplitude or frequency features over time windows, optionally runs an empty-versus-walking classifier, and evaluates predictions against aligned labels. It produces structured JSON and a readable Markdown report. The standalone CLI does not require an account, Wi-Fi hardware, or the separate PHANTOM AIoT repository.
+PHANTOM-Agent is a Python CLI and Codex skill for processing supported recorded Wi-Fi CSI. It extracts per-window amplitude or frequency-domain features, optionally classifies empty versus walking with compatible local models, and emits machine-readable JSON and readable Markdown. It is an individual project independent of the PHANTOM AIoT hardware repository. No live capture or real-world accuracy is claimed.
 
-## What makes it useful
+## Rubric evidence matrix
 
-The skill bridges a natural-language request and a deterministic analysis tool. An agent can identify the input contract, choose a model mode, run the CLI, check a machine-readable result, and explain limitations. The same command is usable without an agent and can be tested independently. Unlike guessing an activity from a waveform or fabricating a score, the workflow exposes the preprocessing, per-window features, labels, and confusion matrix.
+| Rubric category | Points | Evidence | Status and limits |
+| --- | ---: | --- | --- |
+| **Built** | 1 | [Public repository](https://github.com/shivamgaind-hue/PHANTOM-Agent), [README](README.md), [pyproject.toml](pyproject.toml), [MIT license](LICENSE), [skill](SKILL.md), and synthetic CLI/demo tests. | Repository public visibility checked Dec 10, 2026. Local test outcomes belong to this candidate only and are recorded after final verification. |
+| **Shipped** | 2 | [Tester quickstart](TESTER_QUICKSTART.md), [feedback traceability](TESTER_FEEDBACK.md), [prior clean-clone audit](RELEASE_AUDIT.md). | **Pending independent confirmation** for v0.2.0. The earlier local clean clone and Codex demo are not external human adoption. |
+| **Launch** | 1 | [Announcement draft](LAUNCH_ANNOUNCEMENT.md), [launch evidence](LAUNCH_EVIDENCE.md). | **Pending.** Draft is not a publication; no community URL is claimed. |
+| **Listen** | 1 | [Three original anonymous responses and traceability table](TESTER_FEEDBACK.md), [changelog](CHANGELOG.md). | Feedback and resulting code/documentation changes are documented. Independent verification of the changes remains pending. |
 
-## Agent integration evidence
+## v0.2.0 internal verification
 
-Run `./scripts/demo.sh --codex` from the installed environment. The runner makes a fresh consumer repository containing a real, discoverable skill file and synthetic fixtures. It asks the Codex app-server to list installed skills, starts a fresh ephemeral thread, and sends only a natural-language CSI analysis request. The request includes neither a skill mention nor a path to SKILL.md. The host lists `phantom-agent` as an enabled repository skill; the agent independently reads the discovered entry, uses the CLI, and checks the report. The runner checks the host's observed actions separately from the output validation.
+On the maintainer's machine with Python 3.14.2, all 21 unit tests passed and `pip check` reported no broken requirements. The hardware-free demo completed; threshold and locally generated Random Forest predictions matched the four synthetic labels, with matrix `[[2, 0], [0, 2]]` for each. The installed v0.2.0 CLI also ran from `/private/tmp` and returned valid JSON for 401 samples and four windows.
 
-Evidence to capture for submission:
+The native Codex demonstration was run with Codex CLI 0.174.0 and model `gpt-6.2-sol`. The host discovered the skill in the checkout and isolated consumer workspace, executed a natural-language task, and the demo independently checked JSON/Markdown output against synthetic labels. This is internal tool verification only; it is not independent user adoption or real-world accuracy. The configured GitHub Actions workflow is pull-request-only, so a push to `main` will not produce a hosted test result.
 
-1. `host-discovery.json`: native host listing for both checkout and consumer.
-2. `prompt.txt`: text-only request used by the fresh session.
-3. A reviewed excerpt of `host-turn.jsonl` showing skill read, CLI execution and validation; or a screen recording of those steps. Raw host traces stay local.
-4. `consumer/agent-result.json`, `consumer/agent-report.md` and `verification.json`: evaluated output and independent fixture checks.
+## Evidence classifications
 
-In the verified run, Codex CLI 0.154.0 with its available `gpt-6-astra` model completed the turn in about 87 seconds. The host recorded a successful read of `.agents/skills/phantom-agent/SKILL.md`, a successful `phantom-agent … --model-kind bundle … --ground-truth … --report agent-report.md` invocation, and a Python check that recomputed the matrix from the supplied labels. The demo runner exited 0. This is native discovery plus an observed skill-driven run, not a transcript of a user directing a file read.
+- **Verified facts:** GitHub repository page reports Public; repository contains an MIT license, Python package metadata, CLI, Codex skill, tests, and synthetic demo.
+- **Maintainer-reported:** Three user feedback messages were received and provided for this update. The original wording appears verbatim in `TESTER_FEEDBACK.md`.
+- **Internal verification:** The 21-test run, editable installation, CLI-from-outside-checkout run, synthetic demo, and v0.2.0 native Codex harness run described above. They do not count as independent human adoption. A fresh v0.2.0 clone installation remains to be checked.
+- **Pending external confirmation:** Independent v0.2.0 install/run, hosted Actions result for this commit, and a published community announcement.
+- **Not verified:** CourseWorks assignment-page URL, grading decision, and any special submission requirements beyond the rubric supplied in the task.
 
-This demonstrates an observed routing decision for one natural-language request. It does not guarantee selection for every prompt or Codex host. See [DEMO.md](DEMO.md) for an explicit-selection fallback and how to label it correctly.
+## Reproduction
 
-## Test results
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+python -m pip check
+python -m unittest discover -s tests -v
+./scripts/demo.sh
+```
 
-- **14 automated tests passed on each of Python 3.11.18 and 3.14.2** on macOS arm64. Python 3.11 was tested in a fresh environment installed from package metadata. Dependency consistency and skill frontmatter validation passed.
-- Both local synthetic classifiers predicted **empty, walking, empty, walking**. The confusion matrix in truth-row/prediction-column order (empty, walking) was `[[2, 0], [0, 2]]`. A fresh agent ran the Random Forest CLI, produced JSON and Markdown, and recalculated the matrix from window predictions and the provided labels.
-- The fixture is intentionally separable, with separate synthetic fitting and evaluation recordings. These are workflow tests, not field accuracy measurements. No compatible, permission-verified real recording was identified. See [RELEASE_AUDIT.md](RELEASE_AUDIT.md).
-- The PR workflow is configured; no remote GitHub Actions run is claimed.
+For native Codex discovery and execution, see [DEMO.md](DEMO.md) and run `./scripts/demo.sh --codex` from an authenticated Codex CLI environment. The automated test and demo use synthetic recordings only. The synthetic confusion matrix is a workflow check, not validated real-world accuracy.
 
-## Limitations
+## Individual work and AI attribution
 
-The input contract is narrow: the original ESP32-S3 HT20 export or a verified 107-carrier amplitude CSV. Classification is binary and requires a compatible local model. Joblib requires trusted artifacts and matching versions. Forest probabilities are uncalibrated. There is no verified cross-room accuracy, empty-room false-alarm rate, live hardware support, or hardware fusion claim. Neither CSI data nor trained weights ship with the source.
+The agent CLI, packaging, Codex skill integration, synthetic fixtures, tests, and course/release documentation are the independently developed PHANTOM-Agent project work. Several signal-processing modules were copied from the PHANTOM AIoT source snapshot identified in [NOTICE.md](NOTICE.md); that repository remains separate and is not modified by this work. No historical commit authorship is rewritten. This update's commit records the model and harness in explicit Git trailers.
 
-## GitHub release checklist
+## Submission destination
 
-- [x] Separate source from AIoT hardware, datasets, trained models and generated artifacts.
-- [x] Provide quickstart, skill, reproducible demo, tests, and PR workflow.
-- [x] Audit candidate data permissions, dependency snapshot and model loading.
-- [x] Add the owner-authorized MIT license for first-party contents. Confirm the public attribution before publishing.
-- [ ] Review source history and any selected evidence for credentials, private data and redistribution rights before publishing.
-- [ ] Approve creating/publishing the remote, repository visibility, and release tag. Verify hosted PR tests after approval.
-
-## Community launch checklist
-
-- [x] Draft a [launch announcement](LAUNCH_ANNOUNCEMENT.md) and [demo script](DEMO.md).
-- [ ] Record or select a short demo showing host discovery, inference, and validation; review it for private paths or metadata.
-- [ ] Add the approved repository link and publish only with owner approval.
-- [ ] Invite reproducibility feedback. Ask contributors to share only synthetic or permission-cleared recordings.
-
-## Remaining course requirements
-
-Confirm the current rubric, deadline, submission channel, whether a public URL is required, and any agent-host or recording requirements with course staff. Submit this write-up with the approved repository link or archive and reviewed demonstration evidence. No course credit, deadline, or required platform has been verified here.
+Intended CourseWorks submission URL supplied for this project: https://github.com/shivamgaind-hue/PHANTOM-Agent. This is the public repository URL, not a verified CourseWorks assignment-page URL. Confirm the assignment location with course staff before submission.

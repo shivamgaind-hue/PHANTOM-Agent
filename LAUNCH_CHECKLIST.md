@@ -1,13 +1,20 @@
-# Public launch checklist
+# v0.2.0 launch checklist
 
-- [x] Provide a hardware-free synthetic demo, quickstart, and sample output.
-- [x] Verify installation, 14 tests and demo execution from an isolated local clone.
-- [x] Add PR tests, contribution instructions, and bug/feedback templates.
-- [x] Document Codex discovery evidence, supported inputs, and limitations.
-- [ ] Review source provenance and add the owner-authorized [MIT license](LICENSE) for first-party contents.
-- [ ] Confirm course submission format, deadline, and whether a public link or recorded demo is required.
-- [ ] Record a 60–90-second walkthrough using [DEMO.md](DEMO.md). Review paths, logs and screenshots before sharing.
-- [ ] Invite independent developers when sharing is approved. Record actual results using [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md).
-- [ ] Recheck the exact release commit and all history that will be shared for secrets, identity metadata, personal paths, datasets and model files. Confirm that the GitHub username and noreply author identity may be public.
-- [ ] Approve the remote, visibility and first release. After approval, verify hosted PR checks, test the published clone and add the approved link to the draft announcement.
-- [ ] Publish the reviewed [announcement](LAUNCH_ANNOUNCEMENT.md) only after approval.
+## Repository release
+
+- [x] Repository is public; checked on December 10, 2026.
+- [x] First-party MIT license and provenance boundary are present.
+- [x] Prepare natural-language examples, CLI summary, actionable errors and truthful progress.
+- [ ] Run final tests, clean install, synthetic demo, CLI outside repository, and skill checks on the candidate commit.
+- [ ] Review final diff, reachable history, generated artifacts, credentials, paths, datasets, and model binaries.
+- [ ] Push the verified commit and tag; verify hosted GitHub Actions.
+- [ ] Publish the GitHub v0.2.0 release if the tag and checks succeed.
+
+## External rubric evidence
+
+- [ ] Ask an independent tester to run the v0.2.0 quickstart without coaching; record only an anonymous, consented result.
+- [ ] Publish the reviewed [announcement](LAUNCH_ANNOUNCEMENT.md) to a relevant community, following its rules.
+- [ ] Add the real publication link and date to [LAUNCH_EVIDENCE.md](LAUNCH_EVIDENCE.md).
+- [ ] Confirm the CourseWorks destination and any recording/submission requirements with course staff.
+
+A draft, Codex run, or maintainer run does not complete the independent tester or community launch items.
