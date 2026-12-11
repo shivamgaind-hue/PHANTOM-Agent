@@ -34,7 +34,7 @@ Keep the root and repo-scoped SKILL.md copies synchronized; CI checks equality. 
 
 ## November 12 clean-clone check
 
-A fresh local Git clone of release candidate `f220345` in a temporary directory contained no sibling PHANTOM checkout or generated artifacts. On macOS arm64 with Python 3.14.2, a new virtual environment installed the package and pinned dependencies, passed `pip check` and all 14 tests, ran the demo, and ran the installed CLI from outside the checkout. Both synthetic classifiers matched four of four windows. No hardware or Codex login was used for this clone check; native Codex invocation was verified separately in the submission audit. No hosted CI or external tester result is claimed.
+A fresh local Git clone of release candidate `f220345` in a temporary directory contained no sibling PHANTOM checkout or generated artifacts. On macOS arm64 with Python 3.14.2, a new virtual environment installed the package and pinned dependencies, passed `pip check` and all 14 tests, ran the demo, and ran the installed CLI from outside the checkout. Both synthetic classifiers matched four of four windows. No hardware or Codex login was used for this clone check; native Codex invocation was verified separately in the submission audit.
 
 The exact candidate index and reachable history were scanned for common credential patterns, personal email strings, absolute home paths and binary payloads. No matches were found. Commit metadata contains the maintainer's GitHub handle and GitHub noreply identity; confirm those are acceptable before publication. This is a scoped scan, not a guarantee that every secret type is absent. A fresh scan of the ten pinned dependencies reported no known vulnerabilities on November 12.
 

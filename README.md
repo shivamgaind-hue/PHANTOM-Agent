@@ -119,7 +119,7 @@ The source repository is [public on GitHub](https://github.com/shivamgaind-hue/P
 
 ## Extra Credit Submission Evidence
 
-The evidence package distinguishes maintainer-reported human testing from automated Codex verification and from the three users' feedback. The archived terminal logs are automated v0.1.0 runs; no log is attributed to the external tester. The tester reportedly used the maintainer's laptop rather than their own device, and the tested version is unspecified.
+The evidence package links the [authoritative external tester report](evidence/clean_installation/external_tester_maintainer_report.md), automated Codex v0.1.0 logs, and three user feedback responses separately. The automated logs are not attributed to the tester.
 
 - [Submission rubric matrix and verification details](EXTRA_CREDIT_SUBMISSION.md)
 - [Current readiness assessment](EXTRA_CREDIT_READINESS.md)
@@ -137,4 +137,4 @@ The evidence package distinguishes maintainer-reported human testing from automa
 
 ## User Feedback and Project Evolution
 
-Three users gave feedback on onboarding examples, concise results, and clearer errors/progress. Their original anonymous responses and a per-request implementation/test traceability table are in [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md). The responses led to the v0.2.0 prompt guide, summary, report path display, actionable errors, and truthful progress. A separate external tester run is maintainer-reported and used the maintainer's laptop; the version is unspecified and the archived automated Codex logs are not attributed to that tester. A community announcement screenshot dated November 13, 2026, shows the repository link, invitation to test/provide feedback, and six raised-hands reactions; its platform/channel and permalink are unconfirmed. The maintainer also reports posting in r/esp32, with the URL not yet recovered. See [launch evidence](LAUNCH_EVIDENCE.md), [the changelog](CHANGELOG.md), [extra-credit evidence matrix](EXTRA_CREDIT_SUBMISSION.md), and [readiness status](EXTRA_CREDIT_READINESS.md).
+Three users gave feedback on onboarding examples, concise results, and clearer errors/progress. Their original anonymous responses and implementation/test traceability are in [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md); the responses led to v0.2.0 prompt guidance, concise summaries, report paths, actionable errors, and progress updates. A community announcement screenshot dated November 13, 2026, shows the repository link, an invitation to test and provide feedback, and six raised-hands reactions; its platform, channel, and permalink are unconfirmed. The maintainer also reports a post in r/esp32, but its URL has not been recovered. See [launch evidence](LAUNCH_EVIDENCE.md), [the changelog](CHANGELOG.md), [extra-credit evidence matrix](EXTRA_CREDIT_SUBMISSION.md), and [readiness status](EXTRA_CREDIT_READINESS.md).

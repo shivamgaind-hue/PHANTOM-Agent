@@ -20,8 +20,6 @@
 - [Second successful JSON](codex_run2_result_v0.1.0.json) and [Markdown report](codex_run2_report_v0.1.0.md). The two successful output pairs are byte-identical because the synthetic demo is deterministic.
 - [Preserved failed output](codex_failed_existing_report_path_v0.1.0.json): this is a report-path collision error, not a classifier result.
 
-## External tester report is separate
-
-The maintainer reports that an external tester successfully installed and ran PHANTOM-Agent on the maintainer's laptop. The tester used that laptop, not their own device. No included transcript has been identified as the tester's transcript; the copied logs above are explicitly automated Codex runs. The human result is therefore recorded separately as maintainer-reported, with no transcript attributed to that tester. See [external tester report](external_tester_maintainer_report.md).
+These records document automated Codex v0.1.0 checks only; they are not the external tester's run. See the separate [corrected maintainer report](external_tester_maintainer_report.md) for the human-test statement and its limits.
 
 This directory's automated installation evidence is for v0.1.0. Current v0.2.0 verification (21 tests, clean clone, demo and Codex integration) is summarized in the repository's [extra-credit submission](../../EXTRA_CREDIT_SUBMISSION.md) and relates to commits `a00dd3a` through `88075a4`.

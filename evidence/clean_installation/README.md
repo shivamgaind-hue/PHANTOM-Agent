@@ -1,6 +1,6 @@
 # Clean-installation evidence
 
-This package separates the maintainer-reported external tester run from automated Codex verification. **No transcript is attributed to the external tester.** Both terminal transcripts below are automated v0.1.0 checks. The tester used the maintainer's laptop, not their own device; the tested version is unspecified.
+This archive contains automated Codex v0.1.0 verification artifacts. The separate corrected maintainer report on external human testing is [here](external_tester_maintainer_report.md); no archived transcript is attributed to that tester.
 
 ## Contents
 

@@ -17,7 +17,7 @@ The maintainer also reports posting about PHANTOM-Agent in **r/esp32**. The Redd
 
 ## Limits and classification
 
-This is community launch evidence, separate from the three user feedback responses and from the external tester report. The external tester installation/execution remains maintainer-reported, occurred on the maintainer's laptop rather than the tester's own device, has an unspecified version, and has no attributable transcript. Archived clean-installation transcripts remain automated Codex v0.1.0 records.
+This record documents the announcement shown in the screenshot and the separate maintainer-reported r/esp32 post. It does not claim a recovered permalink.
 
 The screenshot supports that an announcement was posted and had six positive reactions, but does not independently establish the platform, channel, or public permalink. Course staff determine whether this evidence satisfies the Launch rubric.
 

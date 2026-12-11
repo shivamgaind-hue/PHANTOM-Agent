@@ -13,7 +13,7 @@
 ## External rubric evidence
 
 - [x] Preserve three genuine user feedback responses and document their v0.2.0 implementation/test traceability in [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md).
-- [x] Record the maintainer-reported external tester installation and run. The tester used the maintainer's laptop, the version is unspecified, and no included transcript is attributable to this person. The archived clean-install logs remain automated Codex v0.1.0 records; see the [clean-install evidence index](evidence/clean_installation/README.md).
+- [x] Record the corrected external tester result in the [authoritative maintainer report](evidence/clean_installation/external_tester_maintainer_report.md).
 - [x] Preserve screenshot evidence of a community announcement dated November 13, 2026, at 11:16 AM, with six raised-hands reactions: [launch evidence](LAUNCH_EVIDENCE.md) and [screenshot](evidence/launch/community_announcement.png).
 - [ ] Confirm the platform/channel and recover the announcement permalink if available. Do not mistake the GitHub link in the announcement for the post URL.
 - [ ] Recover and record the reported r/esp32 post URL if available.
