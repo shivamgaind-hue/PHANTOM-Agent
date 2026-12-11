@@ -7,9 +7,9 @@
 - [x] Prepare natural-language examples, CLI summary, actionable errors and truthful progress.
 - [x] Verify final commit `c1309de` from a fresh local clone: Python 3.14.2 install, `pip check`, all 21 tests, synthetic demo, CLI outside the clone, and synchronized skill copies.
 - [x] Verify native Codex discovery and execution on the v0.2.0 code path with CLI 0.174.0; synthetic labels and reports matched.
-- [ ] Review final diff, reachable history, generated artifacts, credentials, paths, datasets, and model binaries.
-- [ ] Push the verified commit and tag; verify hosted GitHub Actions.
-- [ ] Publish the GitHub v0.2.0 release if the tag and checks succeed.
+- [x] Review final diff, reachable history, generated artifacts, credentials, paths, datasets, and model binaries; no tracked datasets/models or path/credential matches were found in the candidate.
+- [x] Push the verified commit and publish the GitHub v0.2.0 release.
+- [ ] Record hosted GitHub Actions results if a pull request is used to trigger the pull-request-only workflow.
 
 ## External rubric evidence
 

@@ -115,7 +115,7 @@ python -m unittest discover -s tests -v
 
 The pull-request workflow installs from package metadata and tests Python 3.11 and 3.14. For the audited macOS arm64/Python 3.14 package set, use `python -m pip install -r requirements-lock.txt .`. A saved forest requires matching runtime versions; generate a new synthetic bundle in your environment rather than copying one from another machine.
 
-The source repository is [public on GitHub](https://github.com/shivamgaind-hue/PHANTOM-Agent), and v0.1.0 is already published. v0.2.0 release publication is tracked in [release readiness](EXTRA_CREDIT_READINESS.md). See the [submission](EXTRA_CREDIT_SUBMISSION.md), [release audit](RELEASE_AUDIT.md), and [provenance notice](NOTICE.md). The first-party project is [MIT-licensed](LICENSE).
+The source repository is [public on GitHub](https://github.com/shivamgaind-hue/PHANTOM-Agent). [v0.2.0 is published](https://github.com/shivamgaind-hue/PHANTOM-Agent/releases/tag/v0.2.0). See [extra-credit readiness](EXTRA_CREDIT_READINESS.md), the [submission evidence](EXTRA_CREDIT_SUBMISSION.md), [release audit](RELEASE_AUDIT.md), and [provenance notice](NOTICE.md). The first-party project is [MIT-licensed](LICENSE).
 
 ## User Feedback and Project Evolution
 

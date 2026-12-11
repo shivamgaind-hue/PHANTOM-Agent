@@ -2,6 +2,7 @@
 
 **Project:** PHANTOM-Agent v0.2.0 — User Feedback & Usability Update
 **Repository:** https://github.com/shivamgaind-hue/PHANTOM-Agent
+**Release:** https://github.com/shivamgaind-hue/PHANTOM-Agent/releases/tag/v0.2.0
 **License:** MIT for first-party project code and documentation; see [NOTICE.md](NOTICE.md) for provenance and boundaries.
 
 PHANTOM-Agent is a Python CLI and Codex skill for processing supported recorded Wi-Fi CSI. It extracts per-window amplitude or frequency-domain features, optionally classifies empty versus walking with compatible local models, and emits machine-readable JSON and readable Markdown. It is an individual project independent of the PHANTOM AIoT hardware repository. No live capture or real-world accuracy is claimed.
@@ -17,9 +18,9 @@ PHANTOM-Agent is a Python CLI and Codex skill for processing supported recorded 
 
 ## v0.2.0 internal verification
 
-On the maintainer's machine with Python 3.14.2, all 21 unit tests passed and `pip check` reported no broken requirements. The hardware-free demo completed; threshold and locally generated Random Forest predictions matched the four synthetic labels, with matrix `[[2, 0], [0, 2]]` for each. The installed v0.2.0 CLI also ran from `/private/tmp` and returned valid JSON for 401 samples and four windows.
+On the maintainer's machine with Python 3.14.2, all 21 unit tests passed and `pip check` reported no broken requirements. The hardware-free demo completed; threshold and locally generated Random Forest predictions matched the four synthetic labels, with matrix `[[2, 0], [0, 2]]` for each. The installed v0.2.0 CLI also ran from a working directory outside the checkout and returned valid JSON for 401 samples and four windows.
 
-The source was also cloned into a fresh local directory and installed into a new Python 3.14.2 virtual environment from package metadata, including its declared dependencies. That clone passed `pip check`, all 21 tests, and the synthetic demo. From outside the clone, its installed CLI returned JSON status `ok` for 401 samples and four windows.
+The source was also cloned into a fresh local directory and installed into a new Python 3.14.2 virtual environment from package metadata, including its declared dependencies. That clone passed `pip check`, all 21 tests, and the synthetic demo. From a working directory outside the clone, its installed CLI returned JSON status `ok` for 401 samples and four windows.
 
 The native Codex demonstration was run with Codex CLI 0.174.0 and model `gpt-6.2-sol`. The host discovered the skill in the checkout and isolated consumer workspace, executed a natural-language task, and the demo independently checked JSON/Markdown output against synthetic labels. This is internal tool verification only; it is not independent user adoption or real-world accuracy. The configured GitHub Actions workflow is pull-request-only and currently has no recorded runs.
 

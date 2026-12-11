@@ -1,8 +1,10 @@
-# GitHub release draft
+# Published GitHub release — v0.2.0
 
-**Repository:** https://github.com/shivamgaind-hue/PHANTOM-Agent (public; v0.1.0 release exists)
-**Proposed tag:** `v0.2.0`
+**Repository:** https://github.com/shivamgaind-hue/PHANTOM-Agent
+**Tag:** `v0.2.0`
 **Release title:** PHANTOM-Agent v0.2.0 — User Feedback & Usability Update
+**Release URL:** https://github.com/shivamgaind-hue/PHANTOM-Agent/releases/tag/v0.2.0
+**Tagged commit:** `88075a4348b76f944aa1a5dd905b393de21eae3f`
 
 This release responds directly to feedback from three users:
 
@@ -14,4 +16,4 @@ This release responds directly to feedback from three users:
 
 The synthetic demonstration runs without hardware and checks pipeline behavior only. It is not evidence of real-world accuracy. Supported data layouts, local trusted-model requirements, uncalibrated forest probabilities, and other limitations are documented in the README and architecture guide.
 
-**Publication status:** Draft only until this exact commit is verified, pushed, and hosted checks are reviewed. Do not attach private host traces, personal paths, datasets, or model binaries.
+Published after local, clean-clone, test, synthetic-demo, and native skill verification. The configured workflow is pull-request-only and has no recorded runs. No private traces, personal paths, datasets, or model binaries were attached.

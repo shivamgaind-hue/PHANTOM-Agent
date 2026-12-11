@@ -14,7 +14,8 @@ The v0.1.0 history and local security/dependency review are described in [RELEAS
 
 ## Current v0.2.0 status
 
-- The source repository is already public; the v0.1.0 tag/release is already published.
-- v0.2.0 changes are prepared locally and require the candidate commit to be pushed after final clean-install checks.
+- The source repository is public; v0.2.0 is published at https://github.com/shivamgaind-hue/PHANTOM-Agent/releases/tag/v0.2.0.
+- Release tag `v0.2.0` points to verified commit `88075a4348b76f944aa1a5dd905b393de21eae3f`.
+- The pull-request-only Actions workflow has no recorded run for this release.
 - The separate PHANTOM AIoT repository is not changed.
 - No external user execution or community announcement is represented as completed. See [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md) and [LAUNCH_EVIDENCE.md](LAUNCH_EVIDENCE.md).

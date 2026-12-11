@@ -40,4 +40,4 @@ The exact candidate index and reachable history were scanned for common credenti
 
 ## Current v0.2.0 candidate
 
-GitHub confirms the repository is public and the `v0.1.0` tag/release exists. The v0.2.0 candidate passed a fresh local clone/install, dependency check, 21 tests, synthetic demo, CLI-from-outside-checkout run, and native Codex demo. Its commit remains to be pushed. The configured workflow runs on pull requests only and has no recorded hosted run. Independent tester and community launch evidence remain pending.
+GitHub confirms the repository is public and v0.2.0 is published at https://github.com/shivamgaind-hue/PHANTOM-Agent/releases/tag/v0.2.0. Release tag `v0.2.0` points to commit `88075a4348b76f944aa1a5dd905b393de21eae3f`. That code passed a fresh local clone/install, dependency check, 21 tests, synthetic demo, CLI-from-outside-checkout run, and native Codex demo. The configured workflow runs on pull requests only and has no recorded hosted run. Independent tester and community launch evidence remain pending.
