@@ -41,7 +41,9 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(len(result["windows"][0]["features"]), 22)
         self.assertIsNone(result["evaluation"])
         self.assertEqual(report.read_text(), render_report(result))
-        self.assertEqual(self.cli("--report", str(report))[0], 2)
+        code, error = self.cli("--report", str(report))
+        self.assertEqual(code, 2)
+        self.assertIn("Report output path already exists", error["error"])
         code, classified = self.cli("--model-kind", "threshold", "--model", str(self.root / "threshold.json"),
                                     "--ground-truth", str(self.root / "ground_truth.csv"))
         self.assertEqual(code, 0)

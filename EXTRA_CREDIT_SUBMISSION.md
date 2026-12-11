@@ -19,13 +19,15 @@ PHANTOM-Agent is a Python CLI and Codex skill for processing supported recorded 
 
 On the maintainer's machine with Python 3.14.2, all 21 unit tests passed and `pip check` reported no broken requirements. The hardware-free demo completed; threshold and locally generated Random Forest predictions matched the four synthetic labels, with matrix `[[2, 0], [0, 2]]` for each. The installed v0.2.0 CLI also ran from `/private/tmp` and returned valid JSON for 401 samples and four windows.
 
-The native Codex demonstration was run with Codex CLI 0.174.0 and model `gpt-6.2-sol`. The host discovered the skill in the checkout and isolated consumer workspace, executed a natural-language task, and the demo independently checked JSON/Markdown output against synthetic labels. This is internal tool verification only; it is not independent user adoption or real-world accuracy. The configured GitHub Actions workflow is pull-request-only, so a push to `main` will not produce a hosted test result.
+The source was also cloned into a fresh local directory and installed into a new Python 3.14.2 virtual environment from package metadata, including its declared dependencies. That clone passed `pip check`, all 21 tests, and the synthetic demo. From outside the clone, its installed CLI returned JSON status `ok` for 401 samples and four windows.
+
+The native Codex demonstration was run with Codex CLI 0.174.0 and model `gpt-6.2-sol`. The host discovered the skill in the checkout and isolated consumer workspace, executed a natural-language task, and the demo independently checked JSON/Markdown output against synthetic labels. This is internal tool verification only; it is not independent user adoption or real-world accuracy. The configured GitHub Actions workflow is pull-request-only and currently has no recorded runs.
 
 ## Evidence classifications
 
 - **Verified facts:** GitHub repository page reports Public; repository contains an MIT license, Python package metadata, CLI, Codex skill, tests, and synthetic demo.
 - **Maintainer-reported:** Three user feedback messages were received and provided for this update. The original wording appears verbatim in `TESTER_FEEDBACK.md`.
-- **Internal verification:** The 21-test run, editable installation, CLI-from-outside-checkout run, synthetic demo, and v0.2.0 native Codex harness run described above. They do not count as independent human adoption. A fresh v0.2.0 clone installation remains to be checked.
+- **Internal verification:** The 21-test fresh-clone run, `pip check`, synthetic demo, installed CLI-from-outside-checkout run, and v0.2.0 native Codex harness run described above. They do not count as independent human adoption.
 - **Pending external confirmation:** Independent v0.2.0 install/run, hosted Actions result for this commit, and a published community announcement.
 - **Not verified:** CourseWorks assignment-page URL, grading decision, and any special submission requirements beyond the rubric supplied in the task.
 

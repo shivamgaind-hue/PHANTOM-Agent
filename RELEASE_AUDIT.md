@@ -40,4 +40,4 @@ The exact candidate index and reachable history were scanned for common credenti
 
 ## Current v0.2.0 candidate
 
-GitHub confirms the repository is public and the `v0.1.0` tag/release exists. v0.2.0 source changes are local until the final candidate commit is pushed. Tests, installation, and demo results for v0.1.0 above do not count as v0.2.0 verification. The configured workflow runs on pull requests only; no hosted check for this update has been observed. The independent tester and community launch evidence remain pending.
+GitHub confirms the repository is public and the `v0.1.0` tag/release exists. The v0.2.0 candidate passed a fresh local clone/install, dependency check, 21 tests, synthetic demo, CLI-from-outside-checkout run, and native Codex demo. Its commit remains to be pushed. The configured workflow runs on pull requests only and has no recorded hosted run. Independent tester and community launch evidence remain pending.

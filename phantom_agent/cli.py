@@ -54,13 +54,17 @@ def _summary(result, elapsed, markdown_path=None, json_path=None):
     return "\n".join(lines)
 
 
-def _actionable(exc, recording=None, model=None):
+def _actionable(exc, recording=None, model=None, ground_truth=None):
     message = str(exc)
+    if isinstance(exc, FileExistsError):
+        return f"Report output path already exists: {message}.\nSuggested fix: choose a new filename; PHANTOM-Agent will not overwrite an existing report."
     if isinstance(exc, FileNotFoundError):
         if recording is not None and not Path(recording).exists():
             return f"Input recording not found: {recording}.\nSuggested fixes: verify the filename and directory, use an absolute path, or run ./scripts/demo.sh to generate sample data."
         if model is not None and not Path(model).exists():
             return f"Model path does not exist: {model}.\nSuggested fix: check the model path or generate a compatible local model with ./scripts/demo.sh."
+        if ground_truth is not None and not Path(ground_truth).exists():
+            return f"Ground-truth label file not found: {ground_truth}.\nSuggested fix: verify --ground-truth points to an existing readable CSV with start_s,label columns."
         if "metadata" in message.lower() or "threshold" in message.lower() or "random_forest" in message.lower():
             return f"Required model or label file is missing: {message}\nSuggested fix: supply a complete compatible model bundle and verify the optional labels path. See ARCHITECTURE.md."
         return f"Report output could not be written: {message}\nSuggested fixes: use a writable existing directory, choose a new output filename, and check available disk space."
@@ -138,7 +142,7 @@ def main(argv=None):
     except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError, EOFError, pickle.UnpicklingError) as exc:
         if args.debug:
             traceback.print_exc(file=sys.stderr)
-        print(json.dumps({"status": "error", "error": _actionable(exc, args.recording, args.model)}))
+        print(json.dumps({"status": "error", "error": _actionable(exc, args.recording, args.model, args.ground_truth)}))
         return 2
 
 
