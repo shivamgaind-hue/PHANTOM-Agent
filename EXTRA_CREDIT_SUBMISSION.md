@@ -12,7 +12,7 @@ PHANTOM-Agent is a Python CLI and Codex skill for processing supported recorded 
 | Rubric category | Points | Evidence | Status and limits |
 | --- | ---: | --- | --- |
 | **Built** | 1 | [Public repository](https://github.com/shivamgaind-hue/PHANTOM-Agent), [README](README.md), [pyproject.toml](pyproject.toml), [MIT license](LICENSE), [skill](SKILL.md), and synthetic CLI/demo tests. | Repository public visibility checked Dec 10, 2026. Local test outcomes belong to this candidate only and are recorded after final verification. |
-| **Shipped** | 2 | [Tester quickstart](TESTER_QUICKSTART.md), [feedback traceability](TESTER_FEEDBACK.md), [prior clean-clone audit](RELEASE_AUDIT.md). | **Pending independent confirmation** for v0.2.0. The earlier local clean clone and Codex demo are not external human adoption. |
+| **Shipped** | 2 | [Maintainer-reported external tester run](evidence/clean_installation/external_tester_maintainer_report.md), [tester feedback and attribution](TESTER_FEEDBACK.md), [clean-installation evidence index](evidence/clean_installation/README.md). | The maintainer reports that an external tester successfully installed and ran the software, but used the maintainer's laptop rather than their own device. No transcript in the supplied evidence can be attributed to that tester; packaged transcripts are automated Codex v0.1.0 runs. The tested version is unspecified. This supports shipped status as a maintainer report, with limited independent auditability; a v0.2.0-specific human run is not established. |
 | **Launch** | 1 | [Announcement draft](LAUNCH_ANNOUNCEMENT.md), [launch evidence](LAUNCH_EVIDENCE.md). | **Pending.** Draft is not a publication; no community URL is claimed. |
 | **Listen** | 1 | [Three original anonymous responses and traceability table](TESTER_FEEDBACK.md), [changelog](CHANGELOG.md). | Feedback and resulting code/documentation changes are documented. Independent verification of the changes remains pending. |
 
@@ -22,14 +22,15 @@ On the maintainer's machine with Python 3.14.2, all 21 unit tests passed and `pi
 
 The source was also cloned into a fresh local directory and installed into a new Python 3.14.2 virtual environment from package metadata, including its declared dependencies. That clone passed `pip check`, all 21 tests, and the synthetic demo. From a working directory outside the clone, its installed CLI returned JSON status `ok` for 401 samples and four windows.
 
-The native Codex demonstration was run with Codex CLI 0.174.0 and model `gpt-6.2-sol`. The host discovered the skill in the checkout and isolated consumer workspace, executed a natural-language task, and the demo independently checked JSON/Markdown output against synthetic labels. This is internal tool verification only; it is not independent user adoption or real-world accuracy. The configured GitHub Actions workflow is pull-request-only and currently has no recorded runs.
+The native Codex demonstration was run with Codex CLI 0.174.0 and model `gpt-6.2-sol`. The host discovered the skill in the checkout and isolated consumer workspace, executed a natural-language task, and the demo independently checked JSON/Markdown output against synthetic labels. This is automated internal verification only; it is not human adoption or real-world accuracy. Separate from that run, the maintainer reports a successful external tester installation and execution on the maintainer's laptop; the tester did not use their own device. No transcript has been attributed to that tester. The configured GitHub Actions workflow is pull-request-only and currently has no recorded runs.
 
 ## Evidence classifications
 
 - **Verified facts:** GitHub repository page reports Public; repository contains an MIT license, Python package metadata, CLI, Codex skill, tests, and synthetic demo.
 - **Maintainer-reported:** Three user feedback messages were received and provided for this update. The original wording appears verbatim in `TESTER_FEEDBACK.md`.
-- **Internal verification:** The 21-test fresh-clone run, `pip check`, synthetic demo, installed CLI-from-outside-checkout run, and v0.2.0 native Codex harness run described above. They do not count as independent human adoption.
-- **Pending external confirmation:** Independent v0.2.0 install/run, hosted Actions result for this commit, and a published community announcement.
+- **Maintainer-reported human test:** An external tester successfully installed and ran the software on the maintainer's laptop; this is not the tester's own device. The tested version and exact transcript are not identified in the supplied evidence. Do not label the attached Codex transcripts as human testing or imply the tester exercised v0.2.0.
+- **Automated Codex verification:** The archived clean-install transcripts and outputs in `evidence/clean_installation/` are v0.1.0 checks. The separate v0.2.0 21-test fresh-clone run, `pip check`, synthetic demo, CLI-from-outside-checkout run, and native Codex harness run are internal automated checks. They do not count as human adoption.
+- **Pending:** Hosted Actions result (workflow is pull-request-only and no run is recorded), a published community announcement, and, if v0.2.0-specific or independently auditable evidence is required, confirmation of the tested version or a transcript explicitly attributable to the tester (ideally from their own device).
 - **Not verified:** CourseWorks assignment-page URL, grading decision, and any special submission requirements beyond the rubric supplied in the task.
 
 ## Reproduction
@@ -43,7 +44,7 @@ python -m unittest discover -s tests -v
 ./scripts/demo.sh
 ```
 
-For native Codex discovery and execution, see [DEMO.md](DEMO.md) and run `./scripts/demo.sh --codex` from an authenticated Codex CLI environment. The automated test and demo use synthetic recordings only. The synthetic confusion matrix is a workflow check, not validated real-world accuracy.
+For native Codex discovery and execution, see [DEMO.md](DEMO.md) and run `./scripts/demo.sh --codex` from an authenticated Codex CLI environment. The archived clean-installation transcripts are specifically for v0.1.0; see [their evidence index](evidence/clean_installation/README.md). The automated v0.2.0 tests and demo use synthetic recordings only. The synthetic confusion matrix is a workflow check, not validated real-world accuracy.
 
 ## Individual work and AI attribution
 

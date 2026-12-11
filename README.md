@@ -117,6 +117,23 @@ The pull-request workflow installs from package metadata and tests Python 3.11 a
 
 The source repository is [public on GitHub](https://github.com/shivamgaind-hue/PHANTOM-Agent). [v0.2.0 is published](https://github.com/shivamgaind-hue/PHANTOM-Agent/releases/tag/v0.2.0). See [extra-credit readiness](EXTRA_CREDIT_READINESS.md), the [submission evidence](EXTRA_CREDIT_SUBMISSION.md), [release audit](RELEASE_AUDIT.md), and [provenance notice](NOTICE.md). The first-party project is [MIT-licensed](LICENSE).
 
+## Extra Credit Submission Evidence
+
+The evidence package distinguishes maintainer-reported human testing from automated Codex verification and from the three users' feedback. The archived terminal logs are automated v0.1.0 runs; no log is attributed to the external tester. The tester reportedly used the maintainer's laptop rather than their own device, and the tested version is unspecified.
+
+- [Submission rubric matrix and verification details](EXTRA_CREDIT_SUBMISSION.md)
+- [Current readiness assessment](EXTRA_CREDIT_READINESS.md)
+- [Clean-installation evidence index and attribution notes](evidence/clean_installation/README.md)
+- [Maintainer-reported external tester run](evidence/clean_installation/external_tester_maintainer_report.md)
+- [Automated Codex v0.1.0 verification summary](evidence/clean_installation/verification_summary_codex_v0.1.0.md)
+- [Automated Codex terminal transcript](evidence/clean_installation/terminal_log_codex_v0.1.0.txt) and [exact-procedure rerun transcript](evidence/clean_installation/terminal_log_codex_exact_rerun_v0.1.0.txt)
+- [Codex environment details](evidence/clean_installation/environment_details_codex_v0.1.0.txt)
+- Successful [first JSON result](evidence/clean_installation/codex_run1_result_v0.1.0.json) and [Markdown report](evidence/clean_installation/codex_run1_report_v0.1.0.md); [second JSON result](evidence/clean_installation/codex_run2_result_v0.1.0.json) and [Markdown report](evidence/clean_installation/codex_run2_report_v0.1.0.md)
+- [Genuine report-path error JSON](evidence/clean_installation/codex_failed_existing_report_path_v0.1.0.json), retained and labeled as a failed attempt
+- [Three original user responses and implementation traceability](TESTER_FEEDBACK.md)
+- [v0.2.0 changelog](CHANGELOG.md) and [published release](https://github.com/shivamgaind-hue/PHANTOM-Agent/releases/tag/v0.2.0)
+- [Tester quickstart](TESTER_QUICKSTART.md), [launch announcement draft](LAUNCH_ANNOUNCEMENT.md), and [launch evidence status](LAUNCH_EVIDENCE.md)
+
 ## User Feedback and Project Evolution
 
-Three users gave feedback on onboarding examples, concise results, and clearer errors/progress. Their original anonymous responses and a per-request implementation/test traceability table are in [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md). The responses led to the v0.2.0 prompt guide, summary, report path display, actionable errors, and truthful progress. Feedback receipt is documented; independent execution and adoption confirmation remain pending. See [the changelog](CHANGELOG.md), [extra-credit evidence matrix](EXTRA_CREDIT_SUBMISSION.md), and [readiness status](EXTRA_CREDIT_READINESS.md).
+Three users gave feedback on onboarding examples, concise results, and clearer errors/progress. Their original anonymous responses and a per-request implementation/test traceability table are in [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md). The responses led to the v0.2.0 prompt guide, summary, report path display, actionable errors, and truthful progress. A separate external tester run is maintainer-reported and used the maintainer's laptop; the archived automated Codex logs are not attributed to that tester. See [the changelog](CHANGELOG.md), [extra-credit evidence matrix](EXTRA_CREDIT_SUBMISSION.md), and [readiness status](EXTRA_CREDIT_READINESS.md).

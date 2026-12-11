@@ -1,0 +1,4 @@
+{
+  "status": "error",
+  "error": "[Errno 17] File exists: 'evidence/clean_installation/analysis.md'"
+}

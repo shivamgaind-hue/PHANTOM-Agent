@@ -1,0 +1,128 @@
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+$ python3 --version
+Python 3.14.2
+$ python --version
+Python 3.14.2
+$ git -C <CODEX_CLEAN_CHECKOUT> rev-parse HEAD
+362ed9fe9ce08afd7a6892294cd5ac21f9635f1f
+$ python -m pip show phantom-agent
+Name: phantom-agent
+Version: 0.1.0
+Summary: Local Wi-Fi CSI recording analysis for coding agents
+Home-page:
+Author:
+Author-email:
+License-Expression: MIT
+Location: <CODEX_CLEAN_CHECKOUT>/.venv/lib/python3.14/site-packages
+Requires: joblib, numpy, pandas, scikit-learn, scipy
+Required-by:
+$ phantom-agent --help
+usage: phantom-agent [-h] [--format {amplitude,s3-raw}]
+                     [--features {amplitude,fft,combined}] [--task TASK]
+                     [--fs FS] [--window WINDOW] [--hop HOP]
+                     [--max-gap MAX_GAP] [--model MODEL]
+                     [--model-kind {threshold,bundle,legacy-rf}]
+                     [--trust-model] [--ground-truth GROUND_TRUTH]
+                     [--report REPORT]
+                     recording
+
+positional arguments:
+  recording
+
+options:
+  -h, --help            show this help message and exit
+  --format {amplitude,s3-raw}
+  --features {amplitude,fft,combined}
+  --task TASK
+  --fs FS
+  --window WINDOW
+  --hop HOP
+  --max-gap MAX_GAP
+  --model MODEL
+  --model-kind {threshold,bundle,legacy-rf}
+  --trust-model
+  --ground-truth GROUND_TRUTH
+  --report REPORT
+$ ./scripts/demo.sh
+Demo artifacts: <CODEX_CLEAN_CHECKOUT>/artifacts/submission-demo.8W4uDf
+{"synthetic_demo": true, "confusion_matrices": {"threshold": [[2, 0], [0, 2]], "bundle": [[2, 0], [0, 2]]}}
+$ phantom-agent synthetic_eval.csv --model-kind bundle --model generated/forest --trust-model --ground-truth generated/ground_truth.csv --report evidence/analysis.md
+$ python -m pip install . (fresh virtual environment; pip cache disabled)
+Processing <CODEX_CLEAN_CHECKOUT>
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting numpy<3,>=2.2 (from phantom-agent==0.1.0)
+  Using cached numpy-2.5.5-cp314-cp314-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting pandas<4,>=2.2 (from phantom-agent==0.1.0)
+  Using cached pandas-3.1.2-cp314-cp314-macosx_11_0_arm64.whl.metadata (16 kB)
+Collecting scipy<2,>=1.15 (from phantom-agent==0.1.0)
+  Using cached scipy-1.18.1-cp314-cp314-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting scikit-learn<2,>=1.6 (from phantom-agent==0.1.0)
+  Using cached scikit_learn-1.10.0-cp314-cp314-macosx_12_0_arm64.whl.metadata (9.3 kB)
+Collecting joblib<2,>=1.4 (from phantom-agent==0.1.0)
+  Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting cloudpickle>=3.0 (from joblib<2,>=1.4->phantom-agent==0.1.0)
+  Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting python-dateutil>=2.9.0 (from pandas<4,>=2.2->phantom-agent==0.1.0)
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn<2,>=1.6->phantom-agent==0.1.0)
+  Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn<2,>=1.6->phantom-agent==0.1.0)
+  Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas<4,>=2.2->phantom-agent==0.1.0)
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+Using cached numpy-2.5.5-cp314-cp314-macosx_14_0_arm64.whl (5.5 MB)
+Using cached pandas-3.1.2-cp314-cp314-macosx_11_0_arm64.whl (11.3 MB)
+Using cached scikit_learn-1.10.0-cp314-cp314-macosx_12_0_arm64.whl (8.9 MB)
+Using cached scipy-1.18.1-cp314-cp314-macosx_14_0_arm64.whl (20.5 MB)
+Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: phantom-agent
+  Building wheel for phantom-agent (pyproject.toml): started
+  Building wheel for phantom-agent (pyproject.toml): finished with status 'done'
+  Created wheel for phantom-agent: filename=phantom_agent-0.1.0-py3-none-any.whl size=25190 sha256=c83a4359135e35c50949a7f9de95c99c933b844602b6f7ec63cfd60e4ec9b2f8
+  Stored in directory: <REDACTED_USER_PIP_CACHE_PATH>
+Successfully built phantom-agent
+Installing collected packages: tzdata, threadpoolctl, numpy, narwhals, cloudpickle, scipy, python-dateutil, joblib, scikit-learn, pandas, phantom-agent
+
+Successfully installed cloudpickle-3.1.3 joblib-1.6.0 narwhals-2.31.0 numpy-2.5.5 pandas-3.1.2 phantom-agent-0.1.0 python-dateutil-4.0.0 scikit-learn-1.10.0 scipy-1.18.1 threadpoolctl-3.8.0 tzdata-2026.6
+
+[notice] A new release of pip is available: 25.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+$ python -m pip check
+No broken requirements found.
+$ phantom-agent ... --report analysis_verified.md
+CLI exit: 0
+
+Supplemental recorded outcomes
+$ git clone --branch v0.1.0 --depth 1 https://github.com/shivamgaind-hue/PHANTOM-Agent.git <CODEX_CLEAN_CHECKOUT>
+Cloned the public repository at v0.1.0; checkout HEAD 362ed9fe9ce08afd7a6892294cd5ac21f9635f1f.
+
+$ phantom-agent synthetic_eval.csv --model-kind bundle --model artifacts/submission-demo.ySOZow/forest.json --trust-model ...
+{"status": "error", "error": "[Errno 20] Not a directory: 'artifacts/submission-demo.ySOZow/forest.json/metadata.json'"}
+Exit status: 2. The bundle option expects the generated forest/ directory.
+
+$ phantom-agent synthetic_eval.csv --model-kind bundle --model artifacts/submission-demo.ySOZow/generated/forest --trust-model --ground-truth artifacts/submission-demo.ySOZow/generated/ground_truth.csv --report evidence/clean_installation/analysis_verified.md
+Exit status: 0. Valid JSON saved to analysis_verified.json; Markdown report saved to analysis_verified.md.
+
+Report validation:
+status=ok; usable_packets=401; windows=4; report_exists=True; report_bytes=1179.
+Predictions: empty, walking, empty, walking.
+
+Exact user-prescribed fresh rerun: see terminal_log_rerun.txt
+Repository: <SECOND_CLEAN_CHECKOUT>
+Commit: 362ed9fe9ce08afd7a6892294cd5ac21f9635f1f
+Fresh installation used `python -m pip install --no-cache-dir .` and succeeded; `pip check` returned No broken requirements found.
+CLI help, synthetic demo, requested `find` command, and `cat` of forest.md all completed with exit status 0. The demo analyzed 401 samples in 4 windows and predicted 2 empty, 2 walking. Generated report: artifacts/submission-demo.dCTmwX/forest.md; JSON: artifacts/submission-demo.dCTmwX/forest.json.
+Terminal screenshots remain unavailable because CUA denied access to the Terminal app. No screenshot files are fabricated.

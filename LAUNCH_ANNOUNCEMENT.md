@@ -8,7 +8,7 @@ This v0.2.0 usability update came directly from feedback from three users. It ad
 
 The synthetic demo runs without Wi-Fi hardware or downloaded data. It checks that the software pipeline works; it does **not** measure real-room accuracy. Classification requires a compatible local model, and Random Forest probabilities are uncalibrated.
 
-Try it: https://github.com/shivamgaind-hue/PHANTOM-Agent
+Try it: [Repository](https://github.com/shivamgaind-hue/PHANTOM-Agent) · [v0.2.0 release](https://github.com/shivamgaind-hue/PHANTOM-Agent/releases/tag/v0.2.0)
 
 Feedback is welcome on installation, supported recording formats, and clear error messages. Please share only synthetic data or recordings you have permission to share.
 

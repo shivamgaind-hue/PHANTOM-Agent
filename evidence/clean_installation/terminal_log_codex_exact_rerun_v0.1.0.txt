@@ -1,0 +1,415 @@
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+$ uname -m
+arm64
+$ python3 --version
+Python 3.14.2
+$ git rev-parse HEAD
+362ed9fe9ce08afd7a6892294cd5ac21f9635f1f
+$ python3 -m venv .venv
+$ source .venv/bin/activate
+$ python -m pip install --no-cache-dir .
+Processing <SECOND_CLEAN_CHECKOUT>
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting numpy<3,>=2.2 (from phantom-agent==0.1.0)
+  Downloading numpy-2.5.5-cp314-cp314-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting pandas<4,>=2.2 (from phantom-agent==0.1.0)
+  Downloading pandas-3.1.2-cp314-cp314-macosx_11_0_arm64.whl.metadata (16 kB)
+Collecting scipy<2,>=1.15 (from phantom-agent==0.1.0)
+  Downloading scipy-1.18.1-cp314-cp314-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting scikit-learn<2,>=1.6 (from phantom-agent==0.1.0)
+  Downloading scikit_learn-1.10.0-cp314-cp314-macosx_12_0_arm64.whl.metadata (9.3 kB)
+Collecting joblib<2,>=1.4 (from phantom-agent==0.1.0)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting cloudpickle>=3.0 (from joblib<2,>=1.4->phantom-agent==0.1.0)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting python-dateutil>=2.9.0 (from pandas<4,>=2.2->phantom-agent==0.1.0)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn<2,>=1.6->phantom-agent==0.1.0)
+  Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn<2,>=1.6->phantom-agent==0.1.0)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas<4,>=2.2->phantom-agent==0.1.0)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading numpy-2.5.5-cp314-cp314-macosx_14_0_arm64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 31.2 MB/s  0:00:00
+Downloading pandas-3.1.2-cp314-cp314-macosx_11_0_arm64.whl (11.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.3/11.3 MB 25.2 MB/s  0:00:00
+Downloading scikit_learn-1.10.0-cp314-cp314-macosx_12_0_arm64.whl (8.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.9/8.9 MB 25.9 MB/s  0:00:00
+Downloading scipy-1.18.1-cp314-cp314-macosx_14_0_arm64.whl (20.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.5/20.5 MB 27.9 MB/s  0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: phantom-agent
+  Building wheel for phantom-agent (pyproject.toml): started
+  Building wheel for phantom-agent (pyproject.toml): finished with status 'done'
+  Created wheel for phantom-agent: filename=phantom_agent-0.1.0-py3-none-any.whl size=25190 sha256=eaf840563156fdd2de9ba1b2ad356d8bb2319326cbb06840bb1257c8b9aba0be
+  Stored in directory: <REDACTED_SYSTEM_TEMP_CACHE_PATH>
+Successfully built phantom-agent
+Installing collected packages: tzdata, threadpoolctl, numpy, narwhals, cloudpickle, scipy, python-dateutil, joblib, scikit-learn, pandas, phantom-agent
+
+Successfully installed cloudpickle-3.1.3 joblib-1.6.0 narwhals-2.31.0 numpy-2.5.5 pandas-3.1.2 phantom-agent-0.1.0 python-dateutil-4.0.0 scikit-learn-1.10.0 scipy-1.18.1 threadpoolctl-3.8.0 tzdata-2026.6
+
+[notice] A new release of pip is available: 25.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+$ python -m pip check
+No broken requirements found.
+$ phantom-agent --help
+usage: phantom-agent [-h] [--format {amplitude,s3-raw}]
+                     [--features {amplitude,fft,combined}] [--task TASK]
+                     [--fs FS] [--window WINDOW] [--hop HOP]
+                     [--max-gap MAX_GAP] [--model MODEL]
+                     [--model-kind {threshold,bundle,legacy-rf}]
+                     [--trust-model] [--ground-truth GROUND_TRUTH]
+                     [--report REPORT]
+                     recording
+
+positional arguments:
+  recording
+
+options:
+  -h, --help            show this help message and exit
+  --format {amplitude,s3-raw}
+  --features {amplitude,fft,combined}
+  --task TASK
+  --fs FS
+  --window WINDOW
+  --hop HOP
+  --max-gap MAX_GAP
+  --model MODEL
+  --model-kind {threshold,bundle,legacy-rf}
+  --trust-model
+  --ground-truth GROUND_TRUTH
+  --report REPORT
+$ ./scripts/demo.sh
+Demo artifacts: <SECOND_CLEAN_CHECKOUT>/artifacts/submission-demo.dCTmwX
+{"synthetic_demo": true, "confusion_matrices": {"threshold": [[2, 0], [0, 2]], "bundle": [[2, 0], [0, 2]]}}
+$ find artifacts -name "*.md" -o -name "*.json"
+artifacts/submission-demo.dCTmwX/generated/forest/metadata.json
+artifacts/submission-demo.dCTmwX/generated/threshold.md
+artifacts/submission-demo.dCTmwX/generated/bundle-result.json
+artifacts/submission-demo.dCTmwX/generated/threshold.json
+artifacts/submission-demo.dCTmwX/generated/bundle.md
+artifacts/submission-demo.dCTmwX/generated/threshold-result.json
+artifacts/submission-demo.dCTmwX/forest.json
+artifacts/submission-demo.dCTmwX/features.json
+artifacts/submission-demo.dCTmwX/threshold.md
+artifacts/submission-demo.dCTmwX/forest.md
+artifacts/submission-demo.dCTmwX/threshold.json
+artifacts/submission-demo.dCTmwX/features.md
+artifacts/submission-demo.dCTmwX/consumer/demo/forest/metadata.json
+artifacts/submission-demo.dCTmwX/consumer/.agents/skills/phantom-agent/SKILL.md
+$ cat artifacts/submission-demo.dCTmwX/forest.md
+# PHANTOM-Agent recording analysis
+
+Input: amplitude; usable samples: 401; complete windows: 4.
+Rejected raw rows: 0; gaps over limit: 0.
+
+Model: bundle. Window predictions: 2 empty, 2 walking.
+
+Window macro F1: 1.000.
+Confusion matrix (true rows, predicted columns; empty, walking): [[2, 0], [0, 2]].
+
+| Feature | Min | Median | Max |
+| --- | ---: | ---: | ---: |
+| lltf_mean | 20 | 20 | 20 |
+| lltf_std | 0.14142 | 1.3965 | 3.182 |
+| lltf_mean_absolute_change | 0.063371 | 0.62579 | 1.4258 |
+| htltf_mean | 20 | 20 | 20 |
+| htltf_std | 0.14142 | 1.3965 | 3.182 |
+| htltf_mean_absolute_change | 0.06427 | 0.63467 | 1.4461 |
+
+Limitations:
+- The declared layout must match the original recording; column count alone cannot verify carrier identity.
+- Gap-aware linear interpolation does not apply an anti-alias filter.
+- Predictions are model outputs, not verified occupancy or evidence of transfer to another room.
+- Window metrics are descriptive; overlapping windows are not independent samples.
+- Only the empty/walking task is supported. Stationary people and furniture movement are outside its scope.
+- Forest probabilities are uncalibrated scores, not validated confidence.
+{
+  "status": "ok",
+  "schema_version": 1,
+  "recording": "synthetic_eval.csv",
+  "input_format": "amplitude",
+  "task": "empty-walking",
+  "model_kind": "bundle",
+  "feature_schema": {
+    "extractor": "runtime_107_v1",
+    "fs": 25.0,
+    "layout": "esp32s3_ht20_107active_v1",
+    "names": [
+      "lltf_mean",
+      "lltf_std",
+      "lltf_mean_absolute_change",
+      "htltf_mean",
+      "htltf_std",
+      "htltf_mean_absolute_change"
+    ],
+    "settings": {
+      "bands_hz": [
+        2.0,
+        5.0
+      ],
+      "energy_floor": 1e-12,
+      "hop_s": 2.0,
+      "htltf_columns": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "interpolation": "linear_point_no_antialias",
+      "lltf_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "max_gap_s": 0.25,
+      "mode": "amplitude",
+      "normalization": "none",
+      "uniform_atol_s": 1e-09,
+      "uniform_rtol": 1e-06
+    },
+    "window": 2.0
+  },
+  "quality": {
+    "usable_packets": 401,
+    "rejected_rows": {},
+    "observed_span_s": 8.0,
+    "gaps_over_limit": 0
+  },
+  "windows": [
+    {
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "features": {
+        "lltf_mean": 20.0,
+        "lltf_std": 0.1767766952966369,
+        "lltf_mean_absolute_change": 0.0792134785439417,
+        "htltf_mean": 20.0,
+        "htltf_std": 0.17677669529663684,
+        "htltf_mean_absolute_change": 0.0803373787855534
+      },
+      "prediction": "empty",
+      "probabilities": {
+        "empty": 1.0,
+        "walking": 0.0
+      }
+    },
+    {
+      "start_s": 2.0,
+      "end_s": 4.0,
+      "features": {
+        "lltf_mean": 19.999999999999993,
+        "lltf_std": 3.181980515339465,
+        "lltf_mean_absolute_change": 1.4258426137909506,
+        "htltf_mean": 19.999999999999996,
+        "htltf_std": 3.181980515339466,
+        "htltf_mean_absolute_change": 1.4460728181399614
+      },
+      "prediction": "walking",
+      "probabilities": {
+        "empty": 0.0,
+        "walking": 1.0
+      }
+    },
+    {
+      "start_s": 4.0,
+      "end_s": 6.0,
+      "features": {
+        "lltf_mean": 20.0,
+        "lltf_std": 0.14142135623730956,
+        "lltf_mean_absolute_change": 0.06337078283515336,
+        "htltf_mean": 20.0,
+        "htltf_std": 0.14142135623730964,
+        "htltf_mean_absolute_change": 0.06426990302844272
+      },
+      "prediction": "empty",
+      "probabilities": {
+        "empty": 1.0,
+        "walking": 0.0
+      }
+    },
+    {
+      "start_s": 6.0,
+      "end_s": 8.0,
+      "features": {
+        "lltf_mean": 20.000000000000007,
+        "lltf_std": 2.616295090390228,
+        "lltf_mean_absolute_change": 1.1723594824503374,
+        "htltf_mean": 20.000000000000004,
+        "htltf_std": 2.6162950903902282,
+        "htltf_mean_absolute_change": 1.1889932060261903
+      },
+      "prediction": "walking",
+      "probabilities": {
+        "empty": 0.0,
+        "walking": 1.0
+      }
+    }
+  ],
+  "evaluation": {
+    "windows": 4,
+    "labels": [
+      "empty",
+      "walking"
+    ],
+    "confusion_matrix": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "classification_report": {
+      "empty": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "walking": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      }
+    }
+  },
+  "limitations": [
+    "The declared layout must match the original recording; column count alone cannot verify carrier identity.",
+    "Gap-aware linear interpolation does not apply an anti-alias filter.",
+    "Predictions are model outputs, not verified occupancy or evidence of transfer to another room.",
+    "Window metrics are descriptive; overlapping windows are not independent samples.",
+    "Only the empty/walking task is supported. Stationary people and furniture movement are outside its scope.",
+    "Forest probabilities are uncalibrated scores, not validated confidence."
+  ]
+}
